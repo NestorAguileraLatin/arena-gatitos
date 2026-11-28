@@ -1,6 +1,6 @@
 ---
 name: arena-gatitos-web
-description: Reglas y decisiones de la tienda online de Arena de gatitos: estilo Bento Grid + 3D Tilt, estructura, carrito con escala de precios, pedido por WhatsApp, rapidez, seguridad y pruebas. Úsalo para crear, cambiar o revisar la página web del negocio.
+description: Reglas y decisiones de la tienda online de Arena de gatitos: estilo Bento Grid + 3D Tilt, boceto aprobado, versión de computador, efectos interactivos, carrito con escala de precios, pedido por WhatsApp, stock por aroma, rapidez, seguridad y pruebas. Úsalo para crear, cambiar o revisar la página web del negocio.
 ---
 
 # Tienda online de Arena de gatitos
@@ -14,7 +14,7 @@ Una tienda rápida, para celular primero, donde el cliente arma su pedido y lo e
 - arena-gatitos-marca: logo, colores, tipografía y tono.
 
 ## Estilo elegido: Bento Grid + 3D Tilt (opción B)
-- Bloques de distintos tamaños con CSS Grid: 4 columnas en computador, 2 en tablet y 1 en celular.
+- Bloques de distintos tamaños con CSS Grid: 12 columnas en computador, 2 en tablet y 1 en celular.
 - Tarjetas que se inclinan hacia el mouse (máximo 8 a 10 grados), con brillo y sombra que se mueven. En celular se inclinan al tocar.
 - Los bloques entran con un giro suave al bajar por la página.
 - Sin Three.js ni librerías pesadas: solo CSS y JavaScript propio.
