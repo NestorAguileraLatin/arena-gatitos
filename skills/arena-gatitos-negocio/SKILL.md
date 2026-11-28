@@ -8,7 +8,9 @@ description: Cómo funciona el negocio de Arena de gatitos y sus otros productos
 ## Qué es
 Venta de arena sanitaria para gatos (Easy Clean y Turbo Clean) en Quillota, La Calera y La Cruz, más otros productos (encendedores por caja).
 - Arena: para hogares y negocios.
-- Encendedores: solo para negocios. Las ventas se cierran por WhatsApp y se paga al recibir. Precios de arena: ver arena-gatitos-precios. Marca: ver arena-gatitos-marca.
+- Encendedores: solo para negocios.
+
+Las ventas se cierran por WhatsApp y se paga al recibir. Precios de arena: ver arena-gatitos-precios. Marca: ver arena-gatitos-marca.
 
 ## Metas mensuales
 | Canal | Meta | Equivale a |
