@@ -70,6 +70,7 @@ Lo que implican las metas (referencia):
 - No hay descuento por retiro.
 - Tienda online con pedido por WhatsApp, estilo Bento Grid + 3D Tilt (ver arena-gatitos-web). La tienda vende solo arena.
 - Michi Love no se vende por ahora.
+- Easy Clean tendrá los mismos 5 aromas que Turbo Clean; hoy solo hay stock de lavanda.
 
 ## Pendiente
 - Fotos reales de los productos.

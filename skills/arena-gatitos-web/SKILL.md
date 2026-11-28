@@ -24,7 +24,7 @@ Una tienda rápida, para celular primero, donde el cliente arma su pedido y lo e
 1. Portada: logo, saco ilustrado, "Envío gratis en ruta", comunas, "Pagas al recibir" y botón "Ver precios".
 2. Pago al recibir + Delivery express 6 h (lado a lado).
 3. "Llevando 2 ahorras".
-4. Easy Clean 20 kg · Lavanda.
+4. Easy Clean 20 kg, con contador por aroma.
 5. Turbo Clean 5 x 4 kg, con selector de 5 aromas.
 6. Ruta (3 comunas) + Retiro en La Cruz (lado a lado).
 7. Negocios: "Trato preferencial, entrega en ruta y precio según volumen" + botón Cotizar.
@@ -42,7 +42,7 @@ Una tienda rápida, para celular primero, donde el cliente arma su pedido y lo e
 
 ## Stock por aroma
 - Cada aroma tiene un interruptor de disponible o agotado en precios.js.
-- Easy Clean: solo lavanda, con la nota "Disponible solo en lavanda". No se ofrecen otros aromas.
+- Easy Clean: un contador por aroma, con los mismos 5 aromas que Turbo Clean. Hoy solo lavanda está disponible; café, manzana, talco de bebé y limón se muestran como "Agotado" hasta que llegue stock.
 - Turbo Clean: un contador por cada aroma (lavanda, café, manzana, talco de bebé y limón).
 - Un aroma agotado se muestra en gris con la etiqueta "Agotado" y no se puede agregar. Si estaba en un pedido guardado, se quita.
 - Cuando el dueño avisa que se acabó o llegó un aroma, se cambia su interruptor.

@@ -6,7 +6,7 @@ description: Precios, escala por cantidad, márgenes reales con IVA y reglas de 
 # Precios de Arena de gatitos
 
 ## Productos
-- Easy Clean, saco de 20 kg, solo aroma lavanda. No hay stock de otros aromas de Easy Clean.
+- Easy Clean, saco de 20 kg. Aromas: los mismos 5 de Turbo Clean (lavanda, café, manzana, talco de bebé y limón). Hoy solo hay stock de lavanda; los demás llegarán más adelante. Se ofrecen solo los aromas con stock. Mismo precio en todos los aromas (por confirmar cuando lleguen).
 - Turbo Clean, manga de 5 bolsas de 4 kg (20 kg), aromas lavanda, café, manzana, talco de bebé y limón.
 - Michi Love no se vende por ahora.
 
