@@ -284,6 +284,8 @@ body{font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(-
 h1,h2,h3,.mini .big,.ahorro .big,.prod .tot b,.total,.p-tot b{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600;letter-spacing:-.005em}
 h1 em{font-style:italic;color:var(--oro)}
 .note{background:transparent;border-bottom:1px solid var(--line)}
+.note.aviso{color:var(--verde);font-weight:600;letter-spacing:.02em}.note.aviso::before,.note.aviso::after{content:"";display:inline-block;width:18px;height:1px;background:var(--oro);vertical-align:middle;margin:0 10px}
+@media(max-width:480px){.note.aviso{font-size:12px;padding:8px 10px;letter-spacing:0}.note.aviso::before,.note.aviso::after{display:none}}
 .t{border-radius:18px;border:1px solid var(--line);--clay:0 1px 0 rgba(184,149,90,.12),0 30px 60px -40px rgba(60,45,20,.35);box-shadow:var(--clay)}
 .t.on{--s:1.01;box-shadow:0 40px 70px -40px rgba(60,45,20,.45)}
 .t::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,248,230,.45),transparent 45%)}
@@ -357,6 +359,7 @@ header{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 </style>
 </head>
 <body>
+<p class="note aviso">Envío gratis en ruta a Quillota, La Calera y La Cruz</p>
 <div class="wrap">
 <header>
   <span class="logo-wrap arriba"><img src="{{LOGO}}" alt="Arena de gatitos" width="64" height="64"><span class="gato" data-from="-130px" data-side="-62px"></span></span>
