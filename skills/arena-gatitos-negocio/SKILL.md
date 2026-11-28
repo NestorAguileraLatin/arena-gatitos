@@ -6,7 +6,9 @@ description: Cómo funciona el negocio de Arena de gatitos y sus otros productos
 # Negocio Arena de gatitos
 
 ## Qué es
-Venta de arena sanitaria para gatos (Easy Clean y Turbo Clean) en Quillota, La Calera y La Cruz, más otros productos (encendedores por caja). Las ventas se cierran por WhatsApp y se paga al recibir. Precios de arena: ver arena-gatitos-precios. Marca: ver arena-gatitos-marca.
+Venta de arena sanitaria para gatos (Easy Clean y Turbo Clean) en Quillota, La Calera y La Cruz, más otros productos (encendedores por caja).
+- Arena: para hogares y negocios.
+- Encendedores: solo para negocios. Las ventas se cierran por WhatsApp y se paga al recibir. Precios de arena: ver arena-gatitos-precios. Marca: ver arena-gatitos-marca.
 
 ## Metas mensuales
 | Canal | Meta | Equivale a |
@@ -56,7 +58,7 @@ Lo que implican las metas (referencia):
 ## Otros productos: encendedores
 - Caja de 50 encendedores. Costo: $90.000 por 20 cajas, envío incluido ($4.500 por caja, con IVA).
 - Precios: 1 caja $6.990 · desde 2 $6.500 · desde 5 $6.000 · desde 10 $5.500 · embalaje de 20 cajas $105.000 (solo retiro).
-- Clientes: almacenes, kioscos, botillerías y feriantes.
+- Se venden SOLO a negocios: almacenes, kioscos, botillerías, minimarkets y feriantes. No se venden a hogares.
 - Se venden con su propia página de Facebook (Datosml), con el mismo WhatsApp.
 - Van en la misma ruta que la arena (casi no ocupan espacio), pero no se mezclan con la marca de arena.
 - En anuncios no se mencionan el tabaco ni el acto de fumar (políticas de Meta). Confirmar con el proveedor la certificación SEC.
