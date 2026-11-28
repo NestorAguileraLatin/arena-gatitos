@@ -8,13 +8,14 @@ Repositorio privado: contiene costos y márgenes. No hacerlo público.
 
 | Carpeta | Qué guarda | Estado |
 |---|---|---|
+| `skills/arena-gatitos-negocio/` | Modelo del negocio, metas (200 minoristas y 1.000 mayoristas al mes), canales y encendedores | ✅ |
 | `skills/arena-gatitos-precios/` | Precios, escala, márgenes y reglas de cotización | ✅ |
 | `skills/arena-gatitos-marca/` | Logo, colores, tono y mensajes aprobados | ✅ |
 | `skills/arena-gatitos-web/` | Decisiones y reglas de la tienda online | ✅ |
 | `web/` | Tienda online | Pendiente |
 
 ## Próximos skills
-negocio, seguridad, whatsapp, anuncios, rutas y captación.
+seguridad, whatsapp, anuncios, rutas y captación.
 
 ## Regla de trabajo
 Antes de crear o cambiar algo, se muestra el plan y se espera el visto bueno del dueño.
