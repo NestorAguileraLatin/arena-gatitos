@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena de gatitos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cariñoso y ordenado: una tienda de barrio con buen empaque
+   IDEA la caja de bento como estante de bodega: cada bloque es un saco o una etiqueta de producto
+   PICTURE el saco de Easy Clean y las 5 bolsas de Turbo Clean dibujados grandes, con los gatitos del logo
+   COLOUR blanco, azul del logo como dominante, verde de apoyo, naranjo gatito solo para ahorro y ofertas
+   TYPE Baloo 2 (redonda, como el logo) + Nunito
+   LAYOUT computador 4 columnas tipo bento; tablet 2; celular 2 con bloques que ocupan todo el ancho */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F5F8,#0f1a24);
+--ink:light-dark(#1F2A33,#eef3f7);
+--soft:light-dark(#5b6873,#a9b6c1);
+--azul:light-dark(#1E6FC2,#5aa3ec);
+--azul-t:light-dark(#e7f0fa,#132a40);
+--verde:light-dark(#3D6B2F,#86c070);
+--verde-t:light-dark(#eaf1e5,#16281a);
+--nar:light-dark(#F2A24B,#f2a24b);
+--nar-t:light-dark(#fdf0df,#33240f);
+--card:light-dark(#ffffff,#172431);
+--line:light-dark(#dbe4ec,#26384a);
+--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Baloo 2","Nunito",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3vw,32px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px)}
+.note{font-size:13px;color:var(--soft);text-align:center;padding:8px 16px;background:var(--card)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+header img{width:64px;height:64px;border-radius:16px}
+.top-actions{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;font:800 16px/1 "Nunito",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn{box-shadow:0 6px 0 -1px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25)}.btn:active{transform:translateY(3px) scale(.97);box-shadow:0 2px 0 -1px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25)}.btn-line{box-shadow:inset 0 0 0 2px var(--azul)!important}
+.btn:focus-visible,.step button:focus-visible,.chip:focus-visible{outline:3px solid var(--nar);outline-offset:3px}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-line{background:transparent;color:var(--azul);box-shadow:inset 0 0 0 2px var(--azul)}
+/* bento */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:
+"hero hero pago express"
+"hero hero ahorro ahorro"
+"easy easy turbo turbo"
+"ruta retiro neg neg"
+"pasos pasos cierre cierre"}
+.t{position:relative;border-radius:26px;padding:22px;background:var(--card);border:0;--clay:0 14px 28px -14px light-dark(rgba(30,70,120,.28),rgba(0,0,0,.6)),0 2px 4px light-dark(rgba(30,70,120,.06),rgba(0,0,0,.3)),inset 0 2px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06)),inset 0 -4px 0 light-dark(rgba(20,40,70,.06),rgba(0,0,0,.25));box-shadow:var(--clay);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;--rx:0deg;--ry:0deg;--s:1;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));overflow:hidden}
+.t::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 45%)}
+.t.on::after{opacity:1}
+.t.on{--s:1.02;box-shadow:calc(var(--ry) * -1.2) calc(var(--rx) * 1.2 + 22px) 38px -18px color-mix(in srgb,var(--azul) 45%,transparent),inset 0 2px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06)),inset 0 -4px 0 light-dark(rgba(20,40,70,.06),rgba(0,0,0,.25))}
+.hero{grid-area:hero;background:var(--azul);color:#fff;border:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;padding:30px;min-height:420px}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero p{font-size:17px;color:#e3eefa}
+.comunas{display:flex;flex-wrap:wrap;gap:6px}
+.comunas span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.hero .btn{background:#fff;color:var(--azul);align-self:flex-start}
+.hero .art{position:relative;display:grid;place-items:center}
+.hero .foto{width:100%;max-width:280px;height:auto;filter:drop-shadow(0 26px 22px rgba(0,0,0,.35))}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
+.pago{grid-area:pago}.express{grid-area:express}
+.mini{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.mini .ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(0,0,0,.25)}.mini .ico svg{width:32px;height:32px}
+.mini .big{font:800 28px/1 "Baloo 2",sans-serif}
+.pago{background:var(--verde-t)}.pago .ico{background:var(--card);color:var(--verde)}
+.express{background:var(--nar-t)}.express .ico{background:var(--card);color:#b4691b}
+.ahorro{grid-area:ahorro;background:var(--nar-t);border-color:transparent;display:flex;align-items:center;gap:18px}
+.ahorro .big{flex:none;font:800 clamp(40px,5vw,58px)/1 "Baloo 2",sans-serif;color:light-dark(#b4691b,#f2a24b);white-space:nowrap}
+.prod{display:flex;flex-direction:column;gap:14px}
+.easy{grid-area:easy}.turbo{grid-area:turbo}
+.prod>img{height:230px;width:auto;max-width:100%;object-fit:contain;margin:0 auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.22))}
+.prod .sub{color:var(--soft);font-weight:700;margin-top:2px}
+.tabla{width:100%;border-collapse:collapse;margin:14px 0 12px;font-variant-numeric:tabular-nums}
+.tabla td{padding:7px 0;border-bottom:1px dashed var(--line)}
+.tabla td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.tabla tr.act td{color:var(--verde)}
+.tabla tr.act td:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--verde);margin-right:8px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font:700 14px "Nunito",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=true]{border-color:var(--azul);background:var(--azul-t)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.step button{width:44px;height:44px;border:0;background:transparent;color:var(--azul);font:800 22px "Nunito",sans-serif;cursor:pointer;border-radius:999px}
+.step output{min-width:28px;text-align:center;font-weight:800;font-size:18px}
+.tot{font:800 22px "Baloo 2",sans-serif;white-space:nowrap}
+.tot small{display:block;font:600 13px "Nunito",sans-serif;color:var(--verde)}
+.ruta{grid-area:ruta;background:var(--verde-t);border-color:transparent}
+.retiro{grid-area:retiro;background:var(--azul-t)}
+.ruta svg{width:100%;height:96px;margin-top:10px}
+.neg{grid-area:neg;background:var(--verde);color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.neg p{color:#e5efe0}
+.neg .btn{background:#fff;color:var(--verde);align-self:flex-start}
+.pasos{grid-area:pasos}
+.pasos ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pasos li{background:var(--azul-t);border-radius:16px;padding:14px}
+.pasos b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;font:800 17px "Baloo 2",sans-serif;margin-bottom:8px}
+.cierre{grid-area:cierre;background:var(--nar-t);border-color:transparent;display:flex;align-items:center;gap:16px}
+
+.cierre div{display:flex;flex-direction:column;gap:12px}
+.faq{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+details{border-bottom:1.5px solid var(--line);padding:14px 0}
+summary{font-weight:800;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--azul);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin-top:8px;color:var(--soft)}
+footer{margin-top:40px;background:var(--azul);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px}
+footer p{color:#dbe8f6}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1.5px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .sum{font-weight:800}
+.bar .sum small{display:block;font-weight:600;color:var(--soft);font-size:13px}
+.rev{opacity:0;transform:perspective(900px) rotateX(8deg) translateY(18px)}
+.rev.in{opacity:1;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.aromas{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px}
+.aromas li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ar{display:flex;align-items:center;gap:10px;font-weight:700}
+.ar i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.aromas li.agotado{opacity:.55}.aromas .tag{font:700 13px "Nunito",sans-serif;background:var(--line);color:var(--soft);border-radius:999px;padding:6px 12px}
+.prod .tot{white-space:normal;font:600 15px/1.4 "Nunito",sans-serif;color:var(--soft)}.prod .tot b{color:var(--verde);font-size:18px}
+.bar .sum{font-variant-numeric:tabular-nums}
+.panel{position:fixed;inset:0;z-index:20;background:rgba(10,20,30,.45);display:flex;align-items:flex-end;justify-content:center}
+.panel[hidden]{display:none}
+.sheet{background:var(--card);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px max(4vw,18px) calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:700px){.panel{align-items:center}.sheet{border-radius:26px}}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--azul-t);color:var(--azul);font-size:26px;cursor:pointer}
+.items{list-style:none;margin:0;padding:0}.items li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.items b{white-space:nowrap}
+.tramo{color:var(--verde);font-weight:700;margin:8px 0 14px}
+fieldset{border:0;padding:0;margin:0 0 12px;display:grid;gap:8px}legend{font-weight:800;margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;border:1.5px solid var(--line);cursor:pointer}
+.opt:has(input:checked){border-color:var(--azul);background:var(--azul-t)}.opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--azul)}
+.opt small{display:block;color:var(--soft)}
+.fld{display:grid;gap:4px;font-weight:700;margin-bottom:10px}.fld[hidden]{display:none}
+.fld input,.fld select{font:16px "Nunito",sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:3px solid var(--nar);outline-offset:1px}
+.err{color:#c0392b;font-weight:700;min-height:1.2em;margin:4px 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;font:800 22px "Baloo 2",sans-serif;margin:6px 0 12px}
+.enviar{width:100%}.vaciar{display:block;margin:12px auto 0;background:none;border:0;color:var(--soft);text-decoration:underline;font:600 15px "Nunito",sans-serif;cursor:pointer;min-height:44px}
+
+/* gatito que se sienta en el logo */
+.logo-wrap{position:relative;display:inline-block;flex:none}
+.logo-wrap.arriba{margin-top:34px}
+.logo-wrap.abajo{margin-top:62px}
+.cierre .logo-wrap img{width:120px;border-radius:18px}
+.gato{position:absolute;left:50%;bottom:calc(100% - 7px);width:var(--gw,40px);margin-left:calc(var(--gw,40px) / -2);z-index:2;pointer-events:none;opacity:0}
+.abajo .gato{--gw:74px;bottom:calc(100% - 12px)}
+.gato.listo{opacity:1;pointer-events:auto;cursor:pointer}
+.gato .mov{transform-origin:50% 100%}
+.gato svg{display:block;width:100%;height:auto;overflow:visible}
+.gato.llega .mov{animation:llegar 1.9s cubic-bezier(.3,.7,.3,1) both}
+@keyframes llegar{
+0%{transform:translate(var(--from),var(--h))}
+9%{transform:translate(calc(var(--from)*.85 + var(--side)*.15),calc(var(--h) - 5%))}
+18%{transform:translate(calc(var(--from)*.68 + var(--side)*.32),var(--h))}
+27%{transform:translate(calc(var(--from)*.5 + var(--side)*.5),calc(var(--h) - 5%))}
+36%{transform:translate(calc(var(--from)*.32 + var(--side)*.68),var(--h))}
+45%{transform:translate(calc(var(--from)*.15 + var(--side)*.85),calc(var(--h) - 5%))}
+54%{transform:translate(var(--side),var(--h)) scale(1.06,.9)}
+70%{transform:translate(calc(var(--side)*.45),-30%) scale(.94,1.08)}
+82%{transform:translate(0,0) scale(1.14,.82)}
+91%{transform:translate(0,0) scale(.95,1.06)}
+100%{transform:translate(0,0) scale(1)}}
+.gato .cola{transform-origin:66px 92px;animation:cola 2.6s ease-in-out infinite}
+@keyframes cola{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.gato .ojos{transform-origin:50px 46px;animation:parpadeo 4.5s infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.gato .cabeza{transform-origin:50px 60px;animation:cabeza 8s ease-in-out infinite}
+@keyframes cabeza{0%,70%,100%{transform:rotate(0)}76%,88%{transform:rotate(-9deg)}}
+.gato.miau .cabeza{animation:miauc .9s ease-in-out}
+@keyframes miauc{0%,100%{transform:rotate(0)}30%{transform:rotate(10deg) translateY(-3px)}60%{transform:rotate(-6deg)}}
+.gato .globo{position:absolute;left:62%;bottom:88%;background:var(--card);color:var(--ink);font:800 13px/1 "Baloo 2",sans-serif;padding:6px 10px;border-radius:12px 12px 12px 2px;box-shadow:0 6px 14px -6px rgba(0,0,0,.35);white-space:nowrap;opacity:0;transform:translateY(6px) scale(.8);transition:.25s;pointer-events:none}
+.abajo .gato .globo{font-size:16px}
+.gato.miau .globo{opacity:1;transform:none}
+@media(max-width:600px){.cierre .logo-wrap img{width:84px}.abajo .gato{--gw:58px}.logo-wrap.abajo{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){.gato{opacity:1}.gato.llega .mov,.gato .cola,.gato .ojos,.gato .cabeza{animation:none}}
+
+/* boceto 3 */
+.art .arena{position:absolute;left:0;top:0;pointer-events:none}
+.art{min-height:300px}
+.sumw{min-width:0;flex:1}
+.prog{height:6px;border-radius:9px;background:var(--line);margin-top:6px;max-width:260px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--nar),var(--verde));border-radius:inherit;transition:width .4s cubic-bezier(.3,1.4,.5,1)}
+.bar small.top{color:var(--verde);font-weight:800}
+.bar.bump .cnt{display:inline-block;animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.volador{position:fixed;z-index:30;width:22px;height:26px;border-radius:7px 7px 9px 9px;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 6px 12px -4px rgba(0,0,0,.4);pointer-events:none}
+.aromas li{border-radius:14px;padding:4px 6px 4px 10px;margin:0 -6px 0 -10px;transition:background .3s}
+.aromas li.con{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.aromas li.flash{animation:flash .5s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.huella{position:fixed;z-index:40;width:18px;height:18px;pointer-events:none}
+.huella svg{width:100%;height:100%;fill:currentColor}
+.asa{width:44px;height:5px;border-radius:9px;background:var(--line);margin:-6px auto 12px;cursor:grab}
+.sheet{transition:transform .22s ease;touch-action:pan-y}
+.sheet-top,.asa{touch-action:none}
+.gato .cerrados,.gato .zzz{display:none}
+.gato.duerme .ojos{display:none;animation:none}
+.gato.duerme .cerrados{display:inline}
+.gato.duerme .zzz{display:inline;animation:zzz 2.4s ease-in-out infinite}
+.gato.duerme .cabeza{animation:none;transform:rotate(-6deg) translateY(3px)}
+.gato.duerme .cola{animation-duration:6s}
+.gato.desperto .globo{opacity:1;transform:none}
+@keyframes zzz{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.gato.duerme .zzz{animation:none}.aromas li.flash{animation:none}}
+
+/* computador */
+.menu,.carro,.pedido{display:none}.retiro .solo-pc{display:none}
+@media(min-width:1001px){
+body{font-size:17px;padding-bottom:0}
+.wrap{max-width:1320px}
+h2{font-size:34px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 calc(-1 * max(4vw,16px));padding:6px max(4vw,16px) 10px}
+header .logo-wrap img{width:80px;height:80px}
+.menu{display:flex;gap:28px;font-weight:800}
+.menu a{text-decoration:none;color:var(--ink);padding:10px 2px;border-bottom:3px solid transparent}
+.menu a:hover{border-color:var(--nar)}
+.carro{display:inline-flex;align-items:center;gap:6px;position:relative;min-height:48px;padding:0 14px;border-radius:999px;border:0;background:var(--card);color:var(--azul);cursor:pointer;box-shadow:var(--clay,0 6px 14px -8px rgba(0,0,0,.3))}
+.carro b{background:var(--nar);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.carro.bump b{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+.bar{display:none}
+.bento{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;grid-template-areas:
+"hero hero hero hero hero hero hero hero hero hero hero hero"
+"pago pago pago express express express ahorro ahorro ahorro retiro retiro retiro"
+"easy easy easy easy turbo turbo turbo turbo turbo pedido pedido pedido"
+"ruta ruta ruta ruta neg neg neg neg pasos pasos pasos pasos"
+"cierre cierre cierre cierre cierre cierre cierre cierre cierre cierre cierre cierre"}
+.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding:48px 56px;min-height:460px}
+.hero h1{font-size:clamp(48px,4.4vw,64px)}
+.hero p{font-size:19px;max-width:560px}
+.hero .foto{max-width:330px}
+.mini{justify-content:flex-start}
+.retiro{display:flex;flex-direction:column;gap:14px}
+.retiro .ico{background:var(--card);color:var(--azul)}
+.retiro .solo-pc{display:grid}
+.ahorro{flex-direction:column;align-items:flex-start;gap:8px}
+.ahorro .big{font-size:48px}
+.prod>div{display:flex;flex-direction:column;flex:1}
+.pedido{grid-area:pedido;display:block;background:var(--card);overflow:visible}
+.p-in{position:sticky;top:148px;display:flex;flex-direction:column;gap:12px}
+.pedido.bump{animation:bumpc .45s ease}
+@keyframes bumpc{40%{transform:scale(1.03)}}
+.p-items{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:260px;overflow:auto}
+.p-items li{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.p-items small{display:block;color:var(--soft);font-weight:600}
+.p-items b{white-space:nowrap}
+.p-vacio{color:var(--soft)}
+.p-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed var(--line);padding-top:12px;font-weight:700}
+.p-tot b{font:800 28px "Baloo 2",sans-serif;color:var(--verde)}
+.p-consejo{color:var(--soft);font-weight:700;font-size:15px}
+.pedido .prog{max-width:none;margin:0}
+.pedido .btn:disabled{opacity:.5;cursor:default}
+.pasos ol{grid-template-columns:1fr;gap:10px}
+.pasos li{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.pasos li b{margin:0;flex:none}
+.cierre{justify-content:center;gap:40px;padding:36px}
+.faq{grid-template-columns:1fr;gap:18px}
+.faq>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.faq details{background:var(--card);border:0;border-radius:20px;padding:18px 20px;box-shadow:0 10px 22px -14px rgba(30,70,120,.3)}
+}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:
+"hero hero" "pago express" "ahorro ahorro" "easy easy" "turbo turbo" "ruta retiro" "neg neg" "pasos pasos" "cierre cierre"}}
+@media(max-width:600px){.hero{grid-template-columns:1fr;padding:24px;min-height:0}.hero .art{order:-1}.hero .foto{max-width:170px}
+.prod>img{height:190px}
+.pasos ol{grid-template-columns:1fr}.faq{grid-template-columns:1fr}
+.t{padding:18px}.mini .big{font-size:24px}.ahorro{flex-direction:column;align-items:flex-start;gap:6px}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.t,.rev,.rev.in{transition:none;transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<p class="note">Boceto 3 para revisar el diseño. El pedido ya funciona: puedes probarlo y te llega a WhatsApp.</p>
+<div class="wrap">
+<header>
+  <span class="logo-wrap arriba"><img src="{{LOGO}}" alt="Arena de gatitos" width="64" height="64"><span class="gato" data-from="-130px" data-side="-62px"></span></span>
+  <nav class="menu" aria-label="Secciones"><a href="#productos">Productos</a><a href="#como">Cómo funciona</a><a href="#negocios">Negocios</a><a href="#faqh">Preguntas</a></nav>
+  <div class="top-actions">
+    <button type="button" class="carro" id="carro" aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><b id="carroN">0</b></button>
+    <a class="btn btn-line" href="#productos">Precios</a>
+    <a class="btn btn-verde" href="#productos" data-abrir>Hacer pedido</a>
+  </div>
+</header>
+
+<main class="bento">
+  <section class="t hero tilt" aria-labelledby="h1">
+    <div class="txt">
+      <h1 id="h1">Arena sanitaria con envío gratis en ruta</h1>
+      <div class="comunas"><span>Quillota</span><span>La Calera</span><span>La Cruz</span></div>
+      <p>Pagas cuando la recibes. Easy Clean y Turbo Clean en formato de 20 kg.</p>
+      <a class="btn" href="#productos">Ver precios</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <img class="foto float" src="{{EASY}}" alt="Saco de Easy Clean lavanda de 20 kg" width="280" height="388"><canvas class="arena" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section class="t mini pago tilt">
+    <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+    <div><p class="big">Pagas al recibir</p><p>Sin pagar nada por adelantado.</p></div>
+  </section>
+
+  <section class="t mini express tilt">
+    <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div>
+    <div><p class="big">Express en 6 horas</p><p>¿Lo necesitas hoy? +$5.000.</p></div>
+  </section>
+
+  <section class="t ahorro tilt">
+    <p class="big">$2.980</p>
+    <div><h3>Ahorras llevando 2</h3><p>Desde la segunda unidad baja el precio de cada saco. Puedes mezclar Easy Clean y Turbo Clean.</p></div>
+  </section>
+
+  <section class="t prod easy tilt rev" id="productos" data-p="easy">
+    <img src="{{EASY}}" alt="Easy Clean 20 kg aroma lavanda" width="166" height="230" loading="lazy">
+    <div>
+      <h2>Easy Clean</h2>
+      <p class="sub">Saco de 20 kg. Elige cuántos de cada aroma.</p>
+      <table class="tabla"><tbody></tbody></table>
+      <ul class="aromas" data-prod="easy"></ul>
+      <p class="tot"></p>
+    </div>
+  </section>
+
+  <section class="t prod turbo tilt rev" data-p="turbo">
+    <img src="{{TURBO}}" alt="Bolsas de Turbo Clean en sus aromas" width="403" height="230" loading="lazy">
+    <div>
+      <h2>Turbo Clean</h2>
+      <p class="sub">20 kg en 5 bolsas de 4 kg. Elige cuántas de cada aroma.</p>
+      <table class="tabla"><tbody></tbody></table>
+      <ul class="aromas" data-prod="turbo"></ul>
+      <p class="tot"></p>
+    </div>
+  </section>
+
+  <aside class="t pedido" aria-label="Tu pedido"><div class="p-in">
+    <h3>Tu pedido</h3>
+    <ul class="p-items" id="pItems"></ul>
+    <p class="p-vacio" id="pVacio">Marca cuántos quieres en los productos y aparecen aquí.</p>
+    <div class="p-tot"><span id="pN">0 unidades</span><b id="pTot">$0</b></div>
+    <p class="p-consejo" id="pConsejo"></p>
+    <div class="prog" aria-hidden="true"><i id="pProg"></i></div>
+    <button type="button" class="btn btn-verde" id="pVer">Ver mi pedido</button>
+  </div></aside>
+
+  <section class="t ruta tilt rev">
+    <h3>Envío gratis en ruta</h3>
+    <p>Te confirmamos el día de entrega por WhatsApp.</p>
+    <svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid meet" aria-label="Ruta por Quillota, La Calera y La Cruz">
+      <path id="rutaP" d="M30 60 C 90 10, 140 90, 200 40 S 270 50, 280 30" fill="none" stroke="var(--verde)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <g font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="var(--ink)">
+        <circle cx="30" cy="60" r="9" fill="var(--azul)"/><text x="30" y="88" text-anchor="middle">Quillota</text>
+        <circle cx="150" cy="58" r="9" fill="var(--azul)"/><text x="150" y="86" text-anchor="middle">La Cruz</text>
+        <circle cx="280" cy="30" r="9" fill="var(--azul)"/><text x="268" y="58" text-anchor="middle">La Calera</text>
+      </g>
+      <g class="camion" transform="translate(-100 -100)"><g transform="scale(1.45) translate(-13 -18)"><rect x="0" y="2" width="17" height="11" rx="2.5" fill="var(--azul)"/><path d="M17 5 h5 l4 4 v4 h-9 z" fill="var(--azul)"/><rect x="18.5" y="6" width="4" height="3" rx="1" fill="#fff"/><circle cx="5" cy="14" r="2.8" fill="var(--ink)"/><circle cx="21" cy="14" r="2.8" fill="var(--ink)"/></g></g>
+    </svg>
+  </section>
+
+  <section class="t mini retiro tilt rev">
+    <div class="ico solo-pc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+    <h3>Retiro en La Cruz</h3>
+    <p>Cualquier día, coordinando por WhatsApp. Mismo precio.</p>
+  </section>
+
+  <section class="t neg tilt rev" id="negocios">
+    <div><h2>¿Tienes un negocio?</h2>
+    <p>Pet shops, veterinarias, almacenes y minimarkets tienen trato preferencial: entrega en ruta, factura y precio según volumen.</p></div>
+    <a class="btn" href="https://wa.me/56964351217?text=Hola%2C%20tengo%20un%20negocio%20y%20quiero%20cotizar%20arena%20por%20volumen." target="_blank" rel="noopener">Cotizar para mi negocio</a>
+  </section>
+
+  <section class="t pasos tilt rev" id="como">
+    <h2>Así de simple</h2>
+    <ol>
+      <li><b>1</b>Eliges tus productos y aromas.</li>
+      <li><b>2</b>Envías tu pedido por WhatsApp.</li>
+      <li><b>3</b>Lo recibes en casa y pagas.</li>
+    </ol>
+  </section>
+
+  <section class="t cierre tilt rev">
+    <span class="logo-wrap abajo"><img src="{{LOGO}}" alt="" width="120" height="120"><span class="gato" data-from="170px" data-side="92px"></span></span>
+    <div><h2>Tu gato listo para la semana</h2>
+    <a class="btn btn-verde" href="#productos" data-abrir>Hacer mi pedido por WhatsApp</a></div>
+  </section>
+</main>
+
+<section class="faq" aria-labelledby="faqh">
+  <h2 id="faqh">Preguntas frecuentes</h2>
+  <div>
+    <details><summary>¿Cómo pago?</summary><p>Pagas cuando recibes tu pedido. No hay que pagar nada antes.</p></details>
+    <details><summary>¿Qué día llega mi pedido?</summary><p>Con envío gratis, lo llevamos en la próxima ruta y te confirmamos el día por WhatsApp. Si lo necesitas antes, elige express en 6 horas por $5.000.</p></details>
+    <details><summary>¿Qué diferencia hay entre Easy Clean y Turbo Clean?</summary><p>Easy Clean viene en un saco de 20 kg con aroma lavanda. Turbo Clean trae los mismos 20 kg en 5 bolsas de 4 kg, más fáciles de cargar y guardar, en 5 aromas.</p></details>
+    <details><summary>¿Puedo mezclar productos?</summary><p>Sí. El precio por unidad se calcula con el total: 1 Easy Clean y 1 Turbo Clean ya cuentan como 2.</p></details>
+    <details><summary>Tengo un negocio, ¿tienen precio mayorista?</summary><p>Sí, desde 5 unidades con entrega en ruta y factura. Escríbenos y te cotizamos según tu volumen.</p></details>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <div><h3>Arena de gatitos</h3><p>Quillota, La Calera y La Cruz</p></div>
+  <div><p>WhatsApp +56 9 6435 1217</p><p>Facebook, Instagram y TikTok: Arena de gatitos</p></div>
+</div></footer>
+
+<div class="bar" role="region" aria-label="Tu pedido">
+  <div class="sumw"><p class="sum" id="barSum">Tu pedido está vacío<small>Marca cuántos quieres en los productos</small></p><div class="prog" aria-hidden="true"><i id="progI"></i></div></div>
+  <button type="button" class="btn btn-verde" id="verPedido">Ver mi pedido</button>
+</div>
+
+<div class="panel" id="panel" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="panelT">
+    <div class="asa" aria-hidden="true"></div>
+    <div class="sheet-top"><h2 id="panelT">Tu pedido</h2><button type="button" class="x" id="cerrar" aria-label="Cerrar">×</button></div>
+    <div id="vacio"><p>Todavía no agregas productos.</p><button type="button" class="btn btn-azul" id="irProd">Ver productos</button></div>
+    <form id="form" novalidate>
+      <ul class="items" id="items"></ul>
+      <p class="tramo" id="tramo"></p>
+      <fieldset><legend>Entrega</legend>
+        <label class="opt"><input type="radio" name="ent" value="ruta" checked><span><b>Envío gratis en ruta</b><small>Te confirmamos el día por WhatsApp</small></span></label>
+        <label class="opt"><input type="radio" name="ent" value="express"><span><b>Express en 6 horas</b><small>+$5.000</small></span></label>
+        <label class="opt"><input type="radio" name="ent" value="retiro"><span><b>Retiro en La Cruz</b><small>Cualquier día, coordinando por WhatsApp</small></span></label>
+      </fieldset>
+      <label class="fld" for="nombre">Nombre<input id="nombre" autocomplete="name" maxlength="60"></label>
+      <label class="fld" for="comuna">Comuna<select id="comuna"><option value="">Elige tu comuna</option><option>Quillota</option><option>La Calera</option><option>La Cruz</option></select></label>
+      <label class="fld" for="dir" id="dirWrap">Dirección<input id="dir" autocomplete="street-address" maxlength="120"></label>
+      <p class="err" id="err" role="alert"></p>
+      <div class="total"><span>Total</span><b id="total">$0</b></div>
+      <a class="btn btn-verde enviar" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <button type="button" class="vaciar" id="vaciar">Vaciar pedido</button>
+    </form>
+  </div>
+</div>
+
+<script>
+{
+const TEL="56964351217", EXPRESS=5000;
+// Stock: cambia true a false cuando un aroma se agote.
+const PROD={easy:{nombre:"Easy Clean",precios:[17990,16500,15800],aromas:[["Lavanda","#9B87C9",true],["Café","#8B5E3C",false],["Manzana","#7DB54A",false],["Talco de bebé","#F3C6D4",false],["Limón","#F2D64B",false]]},
+ turbo:{nombre:"Turbo Clean",precios:[15990,15000,14600],aromas:[["Lavanda","#9B87C9",true],["Café","#8B5E3C",true],["Manzana","#7DB54A",true],["Talco de bebé","#F3C6D4",true],["Limón","#F2D64B",true]]}};
+const TRAMOS=["1 unidad","2 a 4","Desde 5"];
+const fmt=n=>"$"+n.toLocaleString("es-CL");
+const tier=q=>q>=5?2:q>=2?1:0;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q={};
+try{Q=JSON.parse(localStorage.getItem("ag-pedido")||"{}")||{}}catch(e){Q={}}
+const disp={};for(const p in PROD)for(const[a,,ok]of PROD[p].aromas)disp[p+"|"+a]=ok;
+for(const k in Q)if(!disp[k]||!(Q[k]>0))delete Q[k];
+const key=(p,a)=>p+"|"+a;
+const total=()=>Object.values(Q).reduce((a,b)=>a+b,0);
+
+document.querySelectorAll(".aromas").forEach(ul=>{
+  const p=ul.dataset.prod;
+  ul.innerHTML=PROD[p].aromas.map(([a,c,ok])=>!ok?`<li class="agotado"><span class="ar"><i style="background:${c}"></i>${esc(a)}</span><span class="tag">Agotado</span></li>`:`<li data-c="${c}" data-k="${esc(key(p,a))}" style="--c:${c}"><span class="ar"><i style="background:${c}"></i>${esc(a)}</span>
+   <span class="step"><button type="button" data-k="${esc(key(p,a))}" data-d="-1" aria-label="Quitar ${esc(a)}">−</button><output data-o="${esc(key(p,a))}">0</output><button type="button" data-k="${esc(key(p,a))}" data-d="1" aria-label="Agregar ${esc(a)}">+</button></span></li>`).join("");
+});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;
+  const k=b.dataset.k,antes=Q[k]||0;Q[k]=Math.max(0,Math.min(40,antes+ +b.dataset.d));if(!Q[k])delete Q[k];render();
+  if(+b.dataset.d>0&&Q[k]>antes){const li=b.closest("li");volar(b,li.dataset.c);li.classList.remove("flash");void li.offsetWidth;li.classList.add("flash")}});
+function volar(desde,color){
+  const dest=getComputedStyle(document.querySelector(".bar")).display==="none"?document.getElementById("pTot"):document.getElementById("verPedido"),cnt=()=>document.querySelector("#barSum .cnt");
+  if(typeof reduce!=="undefined"&&reduce){return}
+  const a=desde.getBoundingClientRect(),z=dest.getBoundingClientRect();
+  const el=document.createElement("div");el.className="volador";el.style.background=color;el.style.left=a.left+a.width/2-11+"px";el.style.top=a.top+a.height/2-13+"px";
+  document.body.appendChild(el);const dx=z.left+z.width/2-(a.left+a.width/2),dy=z.top+z.height/2-(a.top+a.height/2);
+  const an=el.animate([{transform:"translate(0,0) scale(1) rotate(0)"},{transform:`translate(${dx*.5}px,${Math.min(dy,0)-90}px) scale(1.15) rotate(-20deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.4) rotate(10deg)`,opacity:.6}],{duration:650,easing:"cubic-bezier(.4,0,.2,1)"});
+  an.onfinish=()=>{el.remove();for(const x of [document.querySelector(".bar"),document.querySelector(".pedido"),document.getElementById("carro")]){x.classList.remove("bump");void x.offsetWidth;x.classList.add("bump")}};
+}
+
+const consejo=(n,L,ahorro)=>{
+  const base=L.length?L.reduce((a,l)=>l.q>a.q?l:a):null,pr=base?PROD[base.p].precios:null;
+  if(n===1)return "Agrega 1 más y ahorras "+fmt(2*(pr[0]-pr[1]));
+  if(n===4){let x=pr[1]-pr[2];for(const l of L)x+=l.q*(PROD[l.p].precios[1]-PROD[l.p].precios[2]);return "Con 1 más bajas al mejor precio y ahorras "+fmt(x)+" más"}
+  if(n>=5)return "¡Tienes el mejor precio! Ahorras "+fmt(ahorro);
+  return "Ahorras "+fmt(ahorro)+" · desde 5 baja más";
+};
+const lineas=()=>{const n=total(),t=tier(n);const out=[];
+  for(const p in PROD)for(const[a]of PROD[p].aromas){const q=Q[key(p,a)];if(q)out.push({p,a,q,u:PROD[p].precios[t],sub:q*PROD[p].precios[t],full:q*PROD[p].precios[0]})}
+  return out};
+
+function render(){
+  try{localStorage.setItem("ag-pedido",JSON.stringify(Q))}catch(e){}
+  const n=total(),t=tier(n),L=lineas();
+  document.querySelectorAll("output[data-o]").forEach(o=>o.textContent=Q[o.dataset.o]||0);
+  document.querySelectorAll(".prod").forEach(card=>{const p=card.dataset.p,pr=PROD[p].precios;
+    card.querySelector("tbody").innerHTML=pr.map((v,i)=>`<tr class="${n&&i===t?"act":""}"><td>${TRAMOS[i]}</td><td>${fmt(v)}${i?" c/u":""}</td></tr>`).join("");
+    const q=L.filter(l=>l.p===p).reduce((a,l)=>a+l.q,0),sub=L.filter(l=>l.p===p).reduce((a,l)=>a+l.sub,0);
+    card.querySelector(".tot").innerHTML=q?`${q} en tu pedido: <b>${fmt(sub)}</b>`:"Marca cuántos quieres y se agrega al tiro a tu pedido."});
+  const sub=L.reduce((a,l)=>a+l.sub,0),ahorro=L.reduce((a,l)=>a+l.full,0)-sub;
+  const bs=document.getElementById("barSum");
+  bs.innerHTML=n?`<span class="cnt">${n} ${n===1?"unidad":"unidades"}</span> · ${fmt(sub)}<small class="${n>=5?"top":""}">${esc(consejo(n,L,ahorro))}</small>`:"Tu pedido está vacío<small>Marca cuántos quieres en los productos</small>";
+  document.getElementById("progI").style.width=Math.min(n,5)/5*100+"%";
+  document.getElementById("pProg").style.width=Math.min(n,5)/5*100+"%";
+  document.getElementById("carroN").textContent=n;
+  document.getElementById("pItems").innerHTML=L.map(l=>`<li><span>${l.q} × ${esc(PROD[l.p].nombre)} <small>${esc(l.a)}</small></span><b>${fmt(l.sub)}</b></li>`).join("");
+  document.getElementById("pVacio").hidden=!!n;
+  document.getElementById("pN").textContent=n+" "+(n===1?"unidad":"unidades");
+  document.getElementById("pTot").textContent=fmt(sub);
+  document.getElementById("pConsejo").textContent=n?consejo(n,L,ahorro):"Llevando 2 baja el precio de cada saco.";
+  document.getElementById("pVer").disabled=!n;
+  document.querySelectorAll(".aromas li[data-c]").forEach(li=>{const q=Q[li.dataset.k]||0;li.classList.toggle("con",q>0)});
+  // panel
+  document.getElementById("vacio").hidden=!!n;document.getElementById("form").hidden=!n;
+  document.getElementById("items").innerHTML=L.map(l=>`<li><span>${l.q} ${esc(PROD[l.p].nombre)}, ${esc(l.a)}</span><b>${fmt(l.sub)}</b></li>`).join("");
+  document.getElementById("tramo").textContent=n?`${n} ${n===1?"unidad":"unidades"}, precio de ${TRAMOS[t].toLowerCase()}${ahorro?" · ahorras "+fmt(ahorro):""}`:"";
+  const ent=document.querySelector("input[name=ent]:checked").value;
+  document.getElementById("dirWrap").hidden=ent==="retiro";
+  document.getElementById("total").textContent=fmt(sub+(ent==="express"?EXPRESS:0));
+  updateLink();
+}
+
+function updateLink(){
+  const n=total(),t=tier(n),L=lineas(),ent=document.querySelector("input[name=ent]:checked").value;
+  const sub=L.reduce((a,l)=>a+l.sub,0),tot=sub+(ent==="express"?EXPRESS:0);
+  const nom=document.getElementById("nombre").value.trim(),com=document.getElementById("comuna").value,dir=document.getElementById("dir").value.trim();
+  const ENT={ruta:"Envío gratis en ruta",express:"Express en 6 horas (+$5.000)",retiro:"Retiro en La Cruz"};
+  let m="Hola, quiero hacer este pedido:\n"+L.map(l=>`• ${l.q} ${PROD[l.p].nombre}, aroma ${l.a}: ${fmt(l.sub)}`).join("\n")+
+   `\nTotal: ${fmt(tot)} (${n} ${n===1?"unidad":"unidades"}, precio de ${TRAMOS[t].toLowerCase()})\nEntrega: ${ENT[ent]}\nNombre: ${nom}\nComuna: ${com}`+(ent==="retiro"?"":`\nDirección: ${dir}`);
+  document.getElementById("enviar").href="https://wa.me/"+TEL+"?text="+encodeURIComponent(m);
+}
+
+const panel=document.getElementById("panel");
+const abrir=()=>{panel.hidden=false;document.body.style.overflow="hidden";render();setTimeout(()=>document.getElementById("cerrar").focus(),50)};
+const cerrar=()=>{panel.hidden=true;document.body.style.overflow=""};
+document.getElementById("verPedido").addEventListener("click",abrir);document.getElementById("carro").addEventListener("click",abrir);document.getElementById("pVer").addEventListener("click",abrir);
+document.querySelectorAll("[data-abrir]").forEach(b=>b.addEventListener("click",e=>{if(total()){e.preventDefault();abrir()}}));
+document.getElementById("cerrar").addEventListener("click",cerrar);
+document.getElementById("irProd").addEventListener("click",()=>{cerrar();document.getElementById("productos").scrollIntoView()});
+panel.addEventListener("click",e=>{if(e.target===panel)cerrar()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)cerrar()});
+document.getElementById("form").addEventListener("input",()=>{document.getElementById("err").textContent="";render()});
+document.getElementById("form").addEventListener("submit",e=>e.preventDefault());
+document.getElementById("vaciar").addEventListener("click",()=>{Q={};render()});
+document.getElementById("enviar").addEventListener("click",e=>{
+  const ent=document.querySelector("input[name=ent]:checked").value,faltan=[];
+  if(!document.getElementById("nombre").value.trim())faltan.push("tu nombre");
+  if(!document.getElementById("comuna").value)faltan.push("tu comuna");
+  if(ent!=="retiro"&&!document.getElementById("dir").value.trim())faltan.push("tu dirección");
+  const er=document.getElementById("err");
+  if(faltan.length){e.preventDefault();er.textContent="Falta "+faltan.join(", ").replace(/, ([^,]*)$/," y $1")+".";return}
+  er.textContent="";updateLink();lluvia();
+});
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduce){
+  const fine=matchMedia("(pointer: fine)").matches,MAX=8;
+  document.querySelectorAll(".tilt").forEach(el=>{
+    const move=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.setProperty("--ry",((x-.5)*MAX*2).toFixed(2)+"deg");el.style.setProperty("--rx",((.5-y)*MAX*2).toFixed(2)+"deg");
+      el.style.setProperty("--mx",x*100+"%");el.style.setProperty("--my",y*100+"%");el.classList.add("on")};
+    const reset=()=>{el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg");el.classList.remove("on")};
+    if(fine){el.addEventListener("pointermove",move);el.addEventListener("pointerleave",reset)}
+    else if(!el.classList.contains("prod")){el.addEventListener("pointerdown",move);el.addEventListener("pointerup",reset);el.addEventListener("pointercancel",reset)}
+  });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll(".rev").forEach(el=>io.observe(el));
+}else{document.querySelectorAll(".rev").forEach(el=>el.classList.add("in"))}
+
+
+/* 6 huellitas */
+const HUELLA='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><circle cx="5.5" cy="10" r="2.4"/><circle cx="9.5" cy="5.8" r="2.4"/><circle cx="14.5" cy="5.8" r="2.4"/><circle cx="18.5" cy="10" r="2.4"/></svg>';
+const huella=(x,y,col,dur,mov)=>{const h=document.createElement("span");h.className="huella";h.innerHTML=HUELLA;h.style.left=x+"px";h.style.top=y+"px";h.style.color=col;document.body.appendChild(h);
+  h.animate(mov,{duration:dur,easing:"ease-out"}).onfinish=()=>h.remove()};
+document.addEventListener("pointerdown",e=>{if(reduce)return;const b=e.target.closest(".btn,.step button,.x");if(!b)return;
+  for(let i=0;i<3;i++){const r=(Math.random()-.5)*60;huella(e.clientX-8+r*.4,e.clientY-8,["#1E6FC2","#3D6B2F","#F2A24B"][i],700+i*120,[{transform:`translate(0,0) rotate(${r}deg) scale(.6)`,opacity:.9},{transform:`translate(${r*.6}px,${-30-i*14}px) rotate(${r}deg) scale(1)`,opacity:0}])}});
+function lluvia(){if(reduce)return;const W=innerWidth;for(let i=0;i<26;i++){const x=Math.random()*W,d=1400+Math.random()*1200,r=(Math.random()-.5)*80;
+  setTimeout(()=>huella(x,-30,["#1E6FC2","#3D6B2F","#F2A24B","#9B87C9"][i%4],d,[{transform:`translate(0,0) rotate(${r}deg)`,opacity:1},{transform:`translate(${r}px,${innerHeight+60}px) rotate(${-r}deg)`,opacity:.8}]),i*45)}}
+
+/* 4 arena cayendo */
+{const cv=document.querySelector(".arena"),art=cv&&cv.parentElement,img=art&&art.querySelector(".foto");
+ if(cv){const ctx=cv.getContext("2d");let W,H,dpr,G=[],pila=0,run=false,raf;
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=art.clientWidth;H=art.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0)};
+  const boca=()=>{const a=art.getBoundingClientRect(),r=img.getBoundingClientRect();return{x:r.left-a.left+r.width*.72,y:r.top-a.top+r.height*.97,piso:Math.min(H-6,r.bottom-a.top+48)}};
+  const nuevo=b=>({x:b.x+(Math.random()-.5)*8,y:b.y,vx:(Math.random()-.5)*.35,vy:Math.random()*.6,r:1+Math.random()*1.4,c:Math.random()<.5?"#F6EBD9":"#FFFFFF"});
+  const dibPila=b=>{const w=14+pila*46,h=3+pila*14;ctx.fillStyle="#EDE0C8";ctx.beginPath();ctx.ellipse(b.x,b.piso,w,h,0,Math.PI,0);ctx.fill();ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.ellipse(b.x-w*.2,b.piso-h*.55,w*.35,h*.25,0,0,Math.PI*2);ctx.fill()};
+  const paso=()=>{const b=boca();ctx.clearRect(0,0,W,H);if(G.length<70)for(let i=0;i<2;i++)G.push(nuevo(b));
+   for(const g of G){g.vy+=.12;g.x+=g.vx;g.y+=g.vy;const tope=b.piso-(3+pila*14)*.8;if(g.y>=tope){Object.assign(g,nuevo(b));pila=Math.min(1,pila+.0012)}
+    ctx.fillStyle=g.c;ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,Math.PI*2);ctx.fill()}
+   dibPila(b);raf=requestAnimationFrame(paso)};
+  size();addEventListener("resize",size);
+  if(reduce){pila=.6;const b=boca();dibPila(b)}
+  else{new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;raf=requestAnimationFrame(paso)}else if(!v&&run){run=false;cancelAnimationFrame(raf)}}).observe(art);
+   document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);run=false}})}
+ }}
+
+/* 7 camioncito */
+{const cam=document.querySelector(".camion"),path=document.getElementById("rutaP");
+ if(cam&&path){const L=path.getTotalLength(),pos=t=>{const p=path.getPointAtLength(L*t);cam.setAttribute("transform",`translate(${p.x} ${p.y})`)};
+  if(reduce)pos(.92);else{pos(0);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const t0=performance.now(),D=3200;
+   const f=now=>{let t=Math.min(1,(now-t0)/D);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;pos(e*.92);if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.6});io.observe(path.closest("svg"))}}}
+
+/* 9 panel deslizable */
+{const sh=document.querySelector(".sheet");let y0=null,dy=0;
+ const start=e=>{if(!e.target.closest(".asa,.sheet-top")||e.target.closest("button"))return;y0=e.clientY;dy=0;sh.style.transition="none";sh.setPointerCapture(e.pointerId)};
+ sh.addEventListener("pointerdown",start);
+ sh.addEventListener("pointermove",e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${dy}px)`});
+ const fin=()=>{if(y0===null)return;y0=null;sh.style.transition="";if(dy>110){sh.style.transform="translateY(100%)";setTimeout(()=>{cerrar();sh.style.transform=""},220)}else sh.style.transform=""};
+ sh.addEventListener("pointerup",fin);sh.addEventListener("pointercancel",fin);}
+
+/* gatito */
+const GATO=`<span class="globo">¡miau!</span><div class="mov"><svg viewBox="0 0 100 112" aria-hidden="true">
+<g class="cola"><path d="M66 96 C 92 96, 96 74, 86 60 C 82 54, 76 58, 80 64 C 86 74, 82 88, 64 88 Z" fill="#E8913A"/><path d="M84 62 C 82 58, 79 59, 80 63" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<path d="M24 104 C 18 84, 24 64, 50 62 C 76 64, 82 84, 76 104 Z" fill="#F2A24B"/>
+<path d="M38 104 C 36 88, 40 74, 50 72 C 60 74, 64 88, 62 104 Z" fill="#fff"/>
+<ellipse cx="38" cy="105" rx="9" ry="5.5" fill="#fff"/><ellipse cx="62" cy="105" rx="9" ry="5.5" fill="#fff"/>
+<g class="cabeza">
+<path d="M22 30 L26 6 L42 22 Z" fill="#F2A24B"/><path d="M27 24 L28.5 12 L36 21 Z" fill="#F7B9C4"/>
+<path d="M78 30 L74 6 L58 22 Z" fill="#F2A24B"/><path d="M73 24 L71.5 12 L64 21 Z" fill="#F7B9C4"/>
+<ellipse cx="50" cy="42" rx="31" ry="26" fill="#F2A24B"/>
+<path d="M44 18 L46 26 M50 17 L50 25 M56 18 L54 26" stroke="#D97F2B" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="50" cy="54" rx="17" ry="12" fill="#fff"/>
+<g class="cerrados"><path d="M32 44 Q38 49 44 44 M56 44 Q62 49 68 44" stroke="#2B2B33" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+<g class="ojos"><ellipse cx="38" cy="43" rx="5.5" ry="6.5" fill="#2B2B33"/><ellipse cx="62" cy="43" rx="5.5" ry="6.5" fill="#2B2B33"/><circle cx="40" cy="40.5" r="2" fill="#fff"/><circle cx="64" cy="40.5" r="2" fill="#fff"/></g>
+<path d="M46.5 50 L53.5 50 L50 54 Z" fill="#F38BA0"/>
+<path d="M50 54 C 50 58, 45 59, 43 56 M50 54 C 50 58, 55 59, 57 56" stroke="#2B2B33" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="30" cy="53" rx="5" ry="3" fill="#F7B9C4" opacity=".7"/><ellipse cx="70" cy="53" rx="5" ry="3" fill="#F7B9C4" opacity=".7"/>
+</g><g class="zzz" font-family="Baloo 2,sans-serif" font-weight="800" fill="#1E6FC2"><text x="76" y="20" font-size="14">z</text><text x="84" y="8" font-size="18">Z</text></g></svg></div>`;
+const gatos=[...document.querySelectorAll(".gato")];
+gatos.forEach(g=>{g.innerHTML=GATO;const img=g.parentElement.querySelector("img");
+  g.style.setProperty("--from",g.dataset.from);g.style.setProperty("--side",g.dataset.side);
+  const setH=()=>g.style.setProperty("--h",(img.offsetHeight-7)+"px");setH();addEventListener("resize",setH);
+  let t;const miau=()=>{g.classList.add("miau");clearTimeout(t);t=setTimeout(()=>g.classList.remove("miau"),1500)};
+  g.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")miau()});g.addEventListener("click",miau)});
+const noche=()=>{const h=new Date().getHours();return location.hash==="#noche"||h>=21||h<7};
+gatos.forEach(g=>{if(noche())g.classList.add("duerme");g.addEventListener("click",()=>{if(!g.classList.contains("duerme"))return;g.classList.remove("duerme");g.classList.add("desperto");setTimeout(()=>{g.classList.remove("desperto");if(noche())g.classList.add("duerme")},2600)})});
+const llegar=g=>{g.classList.add("listo");if(!reduce)g.classList.add("llega")};
+setTimeout(()=>llegar(gatos[0]),700);
+const iog=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){llegar(e.target);iog.unobserve(e.target)}}),{threshold:.6});
+if(gatos[1])iog.observe(gatos[1]);
+render();
+}
+</script>
+</body>
+</html>

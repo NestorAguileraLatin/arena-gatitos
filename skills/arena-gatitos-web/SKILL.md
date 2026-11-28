@@ -20,8 +20,13 @@ Una tienda rápida, para celular primero, donde el cliente arma su pedido y lo e
 - Sin Three.js ni librerías pesadas: solo CSS y JavaScript propio.
 - Con "reducir movimiento" activado, se apagan el tilt y las animaciones.
 
+## Boceto aprobado
+- Versión de referencia: web/boceto/index.html (publicado en https://claude.ai/artifact/JUvPhNoFjDecgStoLUch5m). fuente.html es la misma página sin las imágenes incrustadas.
+- Imágenes en web/img/: logo.webp, easy-clean-lavanda.webp (portada y tarjeta), turbo-clean-aromas.webp (tarjeta Turbo), easy-clean-foto-real.webp (foto real, para redes o "así llega tu pedido").
+- Fondo gris muy claro (#F3F5F8), tarjetas blancas con relieve suave (estilo clay) y botones que se "aplastan" al tocarlos.
+
 ## Orden de los bloques (celular)
-1. Portada: logo, saco ilustrado, "Envío gratis en ruta", comunas, "Pagas al recibir" y botón "Ver precios".
+1. Portada: logo, foto del saco, "Envío gratis en ruta", comunas, "Pagas al recibir" y botón "Ver precios".
 2. Pago al recibir + Delivery express 6 h (lado a lado).
 3. "Llevando 2 ahorras".
 4. Easy Clean 20 kg, con contador por aroma.
@@ -32,6 +37,28 @@ Una tienda rápida, para celular primero, donde el cliente arma su pedido y lo e
 9. Cierre con los gatitos y botón "Hacer mi pedido por WhatsApp".
 10. Preguntas frecuentes y pie de página con redes.
 - Barra de carrito siempre fija abajo en celular.
+
+## Versión de computador (desde 1.001 px; el celular no cambia)
+- Encabezado fijo con logo grande (y el gatito), menú (Productos, Cómo funciona, Negocios, Preguntas), carrito con número de unidades y botones.
+- Grilla de 12 columnas:
+  1. Portada a todo el ancho, título en 2 líneas y saco grande.
+  2. Franja de 4 beneficios iguales: pago al recibir, express, ahorro llevando 2, retiro en La Cruz.
+  3. Easy Clean, Turbo Clean y columna "Tu pedido" (se queda a la vista al bajar).
+  4. Ruta, negocios y "Así de simple" compacto.
+  5. Cierre a todo el ancho.
+- Preguntas frecuentes en tarjetas de 2 columnas.
+- Sin barra inferior: la columna "Tu pedido" la reemplaza.
+
+## Efectos interactivos (todos se apagan con "reducir movimiento")
+- Gatito propio (SVG, ~6 KB) que entra caminando y se sienta sobre el logo de arriba y el del cierre; mueve la cola, parpadea y dice "¡miau!" al tocarlo. De 21:00 a 7:00 duerme con "Zzz" (se ve de día agregando #noche al link).
+- Arena que cae bajo el saco de la portada (partículas; se pausa fuera de pantalla).
+- Bolsita del color del aroma que vuela al pedido al tocar +, y el número rebota.
+- Fila del aroma elegido teñida de su color, con destello.
+- Mensaje de ahorro con barrita de progreso hasta 5: "Agrega 1 más y ahorras $X", "Con 1 más bajas al mejor precio", "¡Tienes el mejor precio!".
+- Huellitas al tocar botones y lluvia de huellitas al enviar el pedido.
+- Camioncito que recorre la ruta Quillota, La Cruz y La Calera.
+- Panel del pedido que se cierra arrastrándolo hacia abajo.
+- Descartados por el dueño: calculadora de "cuánta arena necesito" (confunde) y vibración.
 
 ## Archivos (carpeta web/ del repositorio)
 - index.html: estructura y textos.

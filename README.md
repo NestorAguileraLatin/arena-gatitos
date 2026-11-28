@@ -12,7 +12,9 @@ Repositorio privado: contiene costos y márgenes. No hacerlo público.
 | `skills/arena-gatitos-precios/` | Precios, escala, márgenes y reglas de cotización | ✅ |
 | `skills/arena-gatitos-marca/` | Logo, colores, tono y mensajes aprobados | ✅ |
 | `skills/arena-gatitos-web/` | Decisiones y reglas de la tienda online | ✅ |
-| `web/` | Tienda online | Pendiente |
+| `web/boceto/` | Boceto aprobado de la tienda (celular y computador) | ✅ |
+| `web/img/` | Logo y fotos optimizadas (WebP) | ✅ |
+| `web/` (tienda final) | Tienda para publicar con dominio propio | Pendiente |
 
 ## Próximos skills
 seguridad, whatsapp, anuncios, rutas y captación.
