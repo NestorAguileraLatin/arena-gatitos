@@ -40,7 +40,16 @@ Una tienda rápida, para celular primero, donde el cliente arma su pedido y lo e
 - precios.js: TODOS los precios en un solo lugar (solo precios de venta, nunca costos).
 - img/: logo y fotos en WebP comprimido.
 
+## Stock por aroma
+- Cada aroma tiene un interruptor de disponible o agotado en precios.js.
+- Easy Clean: solo lavanda, con la nota "Disponible solo en lavanda". No se ofrecen otros aromas.
+- Turbo Clean: un contador por cada aroma (lavanda, café, manzana, talco de bebé y limón).
+- Un aroma agotado se muestra en gris con la etiqueta "Agotado" y no se puede agregar. Si estaba en un pedido guardado, se quita.
+- Cuando el dueño avisa que se acabó o llegó un aroma, se cambia su interruptor.
+
 ## Carrito
+- Lo que el cliente marca en los contadores entra al tiro al pedido; no hay botón "agregar".
+- Todos los contadores parten en 0.
 - El tramo de precio se calcula con el total de unidades mezcladas (1, 2 a 4, desde 5).
 - Muestra el ahorro en vivo.
 - Opciones de entrega:

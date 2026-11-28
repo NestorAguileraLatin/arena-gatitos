@@ -43,7 +43,7 @@ description: Identidad de Arena de gatitos: logo, colores, tipografía, tono de 
 - 🏪 Negocios: trato preferencial, entrega en ruta y precio según volumen.
 
 ## Productos: cómo nombrarlos
-- "Easy Clean 20 kg · Lavanda" (siempre con lavanda, es su único aroma).
+- "Easy Clean 20 kg · Lavanda" (siempre con lavanda, es su único aroma). No hay stock de otros aromas: nunca ofrecer Easy Clean en otro aroma.
 - "Turbo Clean 20 kg (5 x 4 kg)", con aromas lavanda, café, manzana, talco de bebé y limón.
 - Los precios salen siempre del skill arena-gatitos-precios.
 
